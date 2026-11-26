@@ -300,27 +300,21 @@ try {
             break;
 
         case 'resetSampleData':
-            $pdo->exec("SET FOREIGN_KEY_CHECKS = 0;");
-            $pdo->exec("TRUNCATE TABLE borrow_records; TRUNCATE TABLE books; TRUNCATE TABLE students; TRUNCATE TABLE users;");
-            $pdo->exec("SET FOREIGN_KEY_CHECKS = 1;");
-            
-            // Re-insert librarian
-            $hash = password_hash('lib123', PASSWORD_DEFAULT);
-            $pdo->exec("INSERT INTO users (username, password, role, first_name, last_name) VALUES ('librarian', '$hash', 'librarian', 'Victoria', 'Lim')");
-            
-            // Sample Books
-            $pdo->exec("INSERT INTO books (title, author, publisher) VALUES 
-                ('Noli Me Tangere', 'José Rizal', 'Adarna House'), 
-                ('El Filibusterismo', 'José Rizal', 'Adarna House'),
-                ('Database System Concepts', 'Silberschatz', 'McGraw-Hill'),
-                ('Introduction to Algorithms', 'Cormen', 'MIT Press')");
-            
-            // Sample Student (ID: 202380020, Pass: 202380020)
-            $shash = password_hash('202380020', PASSWORD_DEFAULT);
-            $pdo->exec("INSERT INTO users (password, role, first_name, last_name) VALUES ('$shash', 'student', 'Gail', 'Sanchez')");
-            $uid = $pdo->lastInsertId();
-            $pdo->exec("INSERT INTO students (student_id, user_id, college, course) VALUES ('202380020', $uid, 'College of Sciences', 'Bachelor of Science in Information Technology')");
+            $seedFile = __DIR__ . '/sample_data.sql';
+            if (!is_readable($seedFile)) { echo fail('Sample data file is missing.'); break; }
 
+            $pdo->exec("SET FOREIGN_KEY_CHECKS = 0;");
+            $pdo->beginTransaction();
+            try {
+                foreach (array_filter(array_map('trim', explode(';', file_get_contents($seedFile)))) as $statement) {
+                    $pdo->exec($statement);
+                }
+                $pdo->commit();
+            } catch (Exception $e) {
+                if ($pdo->inTransaction()) $pdo->rollBack();
+                throw $e;
+            }
+            $pdo->exec("SET FOREIGN_KEY_CHECKS = 1;");
             echo ok(null, 'Sample data restored.');
             break;
 
