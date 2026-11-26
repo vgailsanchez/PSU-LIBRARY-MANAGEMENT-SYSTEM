@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Palawan State University Library — Student Portal for browsing and borrowing books.">
+  <title>Student Portal · PSU Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-app="student">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- psu banner to-->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="masthead__brand" href="#browse">
+        <span class="psu-logo" role="img" aria-label="Palawan State University seal"></span>
+        <span class="masthead__text">
+          <span class="masthead__kicker">Republic of the Philippines</span>
+          <span class="masthead__name">Palawan State University</span>
+          <span class="masthead__sub">University Library · Student Portal</span>
+        </span>
+      </a>
+      <div class="masthead__user" id="masthead-user" hidden>
+        <span class="masthead__user-text">
+          <span class="masthead__user-name" id="user-name"></span>
+          <span class="masthead__user-meta" id="user-meta"></span>
+        </span>
+        <span class="avatar" id="user-avatar" aria-hidden="true"></span>
+        <button class="btn btn--ghost btn--sm" id="btn-logout" type="button"><span data-icon="logout" data-size="16"></span>Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <!--sa pinaka unang page pag login-->
+  <div id="screen-login">
+    <main class="login">
+      <section class="login__intro" aria-labelledby="intro-title">
+        <span class="psu-logo psu-logo--lg" role="img" aria-label="Palawan State University seal"></span>
+        <div>
+          <h1 class="login__title" id="intro-title">Borrow books from the PSU Library</h1>
+          <p class="login__lead">Find a book, send a request, and track it.</p>
+        </div>
+        <ol class="steps">
+          <li class="steps__item">
+            <div><p class="steps__title">Find a book</p><p class="steps__text">Search by title, author or publisher.</p></div>
+          </li>
+          <li class="steps__item">
+            <div><p class="steps__title">Send a request</p><p class="steps__text">Pick your borrow and return dates. The librarian approves it.</p></div>
+          </li>
+          <li class="steps__item">
+            <div><p class="steps__title">Pick up and return in person</p><p class="steps__text">Claim and return the book at the library counter.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="login__form" aria-label="Student account">
+        <div class="tabs" id="auth-tabs" role="tablist" aria-label="Account">
+          <button class="tabs__btn" id="tab-signin" type="button" role="tab" aria-selected="true" aria-controls="panel-signin">Sign in</button>
+          <button class="tabs__btn" id="tab-signup" type="button" role="tab" aria-selected="false" aria-controls="panel-signup" tabindex="-1">Create account</button>
+        </div>
+
+        <!--sa pag login to-->
+        <div id="panel-signin" role="tabpanel" aria-labelledby="tab-signin">
+          <form class="form" id="login-form" novalidate>
+            <div>
+              <h2 class="login__heading">Welcome back</h2>
+              <p class="muted">Sign in with your Student ID.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="login-id">Student ID</label>
+              <input class="input" id="login-id" name="student_id" type="text" inputmode="numeric" autocomplete="username" maxlength="9" placeholder="e.g. 202380020">
+              <p class="field__hint">Numbers only. No dashes.</p>
+            </div>
+            <div class="field">
+              <div class="login__row">
+                <label class="field__label" for="login-password">Password</label>
+                <a class="link" id="forgot-password" href="#">Forgot password?</a>
+              </div>
+              <input class="input" id="login-password" name="password" type="password" autocomplete="current-password">
+              <p class="field__hint">New accounts: your password is your Student ID.</p>
+            </div>
+            <p class="form-error" id="login-error" role="alert"></p>
+            <button class="btn btn--primary btn--block" id="login-btn" type="submit">Sign in</button>
+            <div class="demo">
+              <p class="demo__title">Sample account</p>
+              <p>Gail Sanchez — Student ID <code>202380020</code>, password <code>202380020</code></p>
+            </div>
+          </form>
+        </div>
+
+        <!--sa pag gawa ng account to pag wala pang acc-->
+        <div id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" hidden>
+          <form class="form" id="register-form" novalidate>
+            <div>
+              <h2 class="login__heading">Create your account</h2>
+              <p class="muted">Use your official PSU Student ID.</p>
+            </div>
+            <div class="form-grid form-grid--3">
+              <div class="field">
+                <label class="field__label" for="reg-first">First name</label>
+                <input class="input" id="reg-first" name="first_name" type="text" autocomplete="given-name">
+              </div>
+              <div class="field">
+                <label class="field__label" for="reg-middle">Middle name <span class="field__optional">(optional)</span></label>
+                <input class="input" id="reg-middle" name="middle_name" type="text" autocomplete="additional-name">
+              </div>
+              <div class="field">
+                <label class="field__label" for="reg-last">Last name</label>
+                <input class="input" id="reg-last" name="last_name" type="text" autocomplete="family-name">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label class="field__label" for="reg-id">Student ID</label>
+                <input class="input" id="reg-id" name="student_id" type="text" inputmode="numeric" maxlength="9" placeholder="e.g. 202380020">
+                <p class="field__hint">9 digits, numbers only.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="reg-contact">Contact number</label>
+                <input class="input" id="reg-contact" name="contact_number" type="tel" inputmode="numeric" maxlength="11" placeholder="09XXXXXXXXX" autocomplete="tel">
+                <p class="field__hint">11 digits, starts with 09.</p>
+              </div>
+              <div class="field form-grid__full">
+                <label class="field__label" for="reg-college">College</label>
+                <select class="input" id="reg-college" name="college"></select>
+              </div>
+              <div class="field form-grid__full">
+                <label class="field__label" for="reg-course">Program</label>
+                <select class="input" id="reg-course" name="course"></select>
+              </div>
+            </div>
+            <div class="notice">
+              <span data-icon="key"></span>
+              <p>Your password will be your <strong>Student ID</strong>. You can change it anytime in <strong>My Profile</strong>.</p>
+            </div>
+            <p class="form-error" id="register-error" role="alert"></p>
+            <button class="btn btn--primary btn--block" id="register-btn" type="submit">Create account</button>
+          </form>
+        </div>
+
+        <p class="login__reset">Sample data only · <button class="link-button" id="reset-data" type="button">Reset sample data</button></p>
+      </section>
+    </main>
+  </div>
+
+  <!--student portal to-->
+  <div class="shell" id="screen-app" hidden>
+    <nav class="sidenav" aria-label="Student menu">
+      <div>
+        <p class="sidenav__label">Menu</p>
+        <ul class="sidenav__list">
+          <li><a class="sidenav__link" href="#browse" data-nav="browse"><span data-icon="search"></span>Browse Books</a></li>
+          <li><a class="sidenav__link" href="#my-books" data-nav="my-books"><span data-icon="book"></span>My Books<span class="nav-count" id="nav-count-mybooks" hidden></span></a></li>
+          <li><a class="sidenav__link" href="#profile" data-nav="profile"><span data-icon="user"></span>My Profile</a></li>
+        </ul>
+      </div>
+      <div class="sidenav__help">
+        <p class="sidenav__help-title">Library reminders</p>
+        <p class="muted">Borrow up to 3 books at a time, for up to 14 days each. Return books in person at the library counter.</p>
+      </div>
+    </nav>
+
+    <main class="main" id="main" tabindex="-1">
+
+      <!--sa browse books-->
+      <section class="view" data-view="browse" data-title="Browse Books" aria-labelledby="browse-title" hidden>
+        <header class="page-head">
+          <div>
+            <p class="page-head__eyebrow">Library catalog</p>
+            <h1 id="browse-title" tabindex="-1">Browse Books</h1>
+            <p class="page-head__desc">Find a book and send a borrow request to the librarian.</p>
+          </div>
+          <p class="page-head__side" id="browse-count" aria-live="polite"></p>
+        </header>
+
+        <ol class="how-to" aria-label="How borrowing works">
+          <li class="how-to__step"><span class="how-to__num">1</span><span>Click <strong>Borrow</strong> on an available book</span></li>
+          <li class="how-to__step"><span class="how-to__num">2</span><span>Choose your dates and save the request</span></li>
+          <li class="how-to__step"><span class="how-to__num">3</span><span>Once approved, pick it up at the counter</span></li>
+        </ol>
+
+        <div class="toolbar">
+          <label class="search">
+            <span class="search__icon" data-icon="search"></span>
+            <span class="sr-only">Search books</span>
+            <input class="search__input" id="browse-search" type="search" placeholder="Search title, author or publisher">
+          </label>
+          <div class="segmented" id="browse-filter" role="group" aria-label="Show books">
+            <button class="segmented__btn" type="button" data-value="all" aria-pressed="true">All</button>
+            <button class="segmented__btn" type="button" data-value="Available" aria-pressed="false">Available</button>
+            <button class="segmented__btn" type="button" data-value="Borrowed" aria-pressed="false">Borrowed</button>
+          </div>
+        </div>
+
+        <div class="book-grid" id="book-grid"></div>
+      </section>
+
+      <!--sa my books ni student-->
+      <section class="view" data-view="my-books" data-title="My Books" aria-labelledby="mybooks-title" hidden>
+        <header class="page-head">
+          <div>
+            <p class="page-head__eyebrow">My account</p>
+            <h1 id="mybooks-title" tabindex="-1">My Books</h1>
+            <p class="page-head__desc">Your requests, the books you have right now, and everything you have borrowed before.</p>
+          </div>
+        </header>
+
+        <div class="stats" id="mybooks-stats" aria-label="Summary"></div>
+
+        <section class="card card--flush section" aria-label="Current books">
+          <div class="card__head card__head--tabs">
+            <div class="tabs" id="mybooks-tabs" role="tablist" aria-label="Book status">
+              <button class="tabs__btn" id="tab-pending" type="button" role="tab" aria-selected="true" aria-controls="panel-pending">Pending <span class="tabs__count" id="count-pending">0</span></button>
+              <button class="tabs__btn" id="tab-borrowed" type="button" role="tab" aria-selected="false" aria-controls="panel-borrowed" tabindex="-1">Borrowed <span class="tabs__count" id="count-borrowed">0</span></button>
+            </div>
+          </div>
+          <div id="panel-pending" role="tabpanel" aria-labelledby="tab-pending">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Book</th>
+                    <th scope="col">Requested</th>
+                    <th scope="col">Date to borrow</th>
+                    <th scope="col">Date to return</th>
+                    <th scope="col" class="cell-actions">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="pending-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div id="panel-borrowed" role="tabpanel" aria-labelledby="tab-borrowed" hidden>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Book</th>
+                    <th scope="col">Approved</th>
+                    <th scope="col">Borrow date</th>
+                    <th scope="col">Due date</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="borrowed-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card__foot">
+            <p><span class="sr-only">Note: </span>Return books in person at the library counter. The librarian removes them from your list once received.</p>
+          </div>
+        </section>
+
+        <section class="card card--flush section" aria-labelledby="history-title">
+          <div class="card__head">
+            <div>
+              <h2 id="history-title">Borrow history</h2>
+              <p class="card__desc">Every request you have made, newest first.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table table--history">
+              <thead>
+                <tr>
+                  <th scope="col">Book</th>
+                  <th scope="col">Requested</th>
+                  <th scope="col">Approved</th>
+                  <th scope="col">Borrow date</th>
+                  <th scope="col">Due date</th>
+                  <th scope="col">Returned</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Remarks</th>
+                </tr>
+              </thead>
+              <tbody id="history-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!--my profile ni student to-->
+      <section class="view" data-view="profile" data-title="My Profile" aria-labelledby="profile-title" hidden>
+        <header class="page-head">
+          <div>
+            <p class="page-head__eyebrow">My account</p>
+            <h1 id="profile-title" tabindex="-1">My Profile</h1>
+            <p class="page-head__desc">Keep your details up to date so the librarian can reach you.</p>
+          </div>
+        </header>
+
+        <div class="profile-grid">
+          <section class="card" aria-labelledby="profile-name">
+            <div class="profile-head">
+              <span class="avatar" id="profile-avatar" aria-hidden="true"></span>
+              <div>
+                <h2 id="profile-name">Student</h2>
+                <p class="muted" id="profile-sub"></p>
+              </div>
+            </div>
+            <form class="form" id="profile-form" novalidate>
+              <div class="field">
+                <label class="field__label" for="pf-id">Student ID</label>
+                <input class="input" id="pf-id" name="student_id" type="text" readonly>
+                <p class="field__hint">Your Student ID cannot be changed. You use it to sign in.</p>
+              </div>
+              <div class="form-grid form-grid--3">
+                <div class="field">
+                  <label class="field__label" for="pf-first">First name</label>
+                  <input class="input" id="pf-first" name="first_name" type="text" autocomplete="given-name">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="pf-middle">Middle name <span class="field__optional">(optional)</span></label>
+                  <input class="input" id="pf-middle" name="middle_name" type="text" autocomplete="additional-name">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="pf-last">Last name</label>
+                  <input class="input" id="pf-last" name="last_name" type="text" autocomplete="family-name">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="pf-college">College</label>
+                <select class="input" id="pf-college" name="college"></select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="pf-course">Program</label>
+                <select class="input" id="pf-course" name="course"></select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="pf-contact">Contact number</label>
+                <input class="input" id="pf-contact" name="contact_number" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel">
+              </div>
+              <p class="form-error" id="profile-error" role="alert"></p>
+              <div class="form-actions">
+                <button class="btn btn--primary" id="profile-save" type="submit">Save changes</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card" aria-labelledby="password-title">
+            <div class="card__head">
+              <div>
+                <h2 id="password-title">Change password <span class="field__optional">(optional)</span></h2>
+                <p class="card__desc">Your first password is your Student ID. Change it if you want something more private.</p>
+              </div>
+            </div>
+            <form class="form" id="password-form" novalidate>
+              <div class="field">
+                <label class="field__label" for="pw-current">Current password</label>
+                <input class="input" id="pw-current" name="current_password" type="password" autocomplete="current-password">
+              </div>
+              <div class="field">
+                <label class="field__label" for="pw-new">New password</label>
+                <input class="input" id="pw-new" name="new_password" type="password" autocomplete="new-password">
+                <p class="field__hint">At least 6 characters.</p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="pw-confirm">Confirm new password</label>
+                <input class="input" id="pw-confirm" name="confirm_password" type="password" autocomplete="new-password">
+              </div>
+              <p class="form-error" id="password-error" role="alert"></p>
+              <div class="form-actions">
+                <button class="btn btn--ghost" id="password-save" type="submit">Change password</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

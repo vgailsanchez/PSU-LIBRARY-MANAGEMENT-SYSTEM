@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Palawan State University Library — Librarian Portal for managing books and borrow requests.">
+  <title>Librarian Portal · PSU Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-app="librarian">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- PSU banner to-->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="masthead__brand" href="#dashboard">
+        <span class="psu-logo" role="img" aria-label="Palawan State University seal"></span>
+        <span class="masthead__text">
+          <span class="masthead__kicker">Republic of the Philippines</span>
+          <span class="masthead__name">Palawan State University</span>
+          <span class="masthead__sub">University Library · Librarian Portal</span>
+        </span>
+      </a>
+      <div class="masthead__user" id="masthead-user" hidden>
+        <span class="masthead__user-text">
+          <span class="masthead__user-name" id="user-name"></span>
+          <span class="masthead__user-meta" id="user-meta"></span>
+        </span>
+        <span class="avatar" id="user-avatar" aria-hidden="true"></span>
+        <button class="btn btn--ghost btn--sm" id="btn-logout" type="button"><span data-icon="logout" data-size="16"></span>Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <!--ito sa sign in-->
+  <div id="screen-login">
+    <main class="login">
+      <section class="login__intro" aria-labelledby="intro-title">
+        <span class="psu-logo psu-logo--lg" role="img" aria-label="Palawan State University seal"></span>
+        <div>
+          <h1 class="login__title" id="intro-title">Librarian Portal</h1>
+          <p class="login__lead">Manage the collection and handle students’ borrow requests.</p>
+        </div>
+        <ol class="steps">
+          <li class="steps__item">
+            <div><p class="steps__title">Review requests</p><p class="steps__text">Approve or decline what students ask to borrow.</p></div>
+          </li>
+          <li class="steps__item">
+            <div><p class="steps__title">Lend and receive books</p><p class="steps__text">Mark books as returned when students bring them back.</p></div>
+          </li>
+          <li class="steps__item">
+            <div><p class="steps__title">Keep records</p><p class="steps__text">See borrowing statistics per college and the full history.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="login__form" aria-labelledby="signin-title">
+        <form class="form" id="login-form" novalidate>
+          <div>
+            <h2 class="login__heading" id="signin-title">Sign in</h2>
+            <p class="muted">For library staff only.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="login-username">Username</label>
+            <input class="input" id="login-username" name="username" type="text" autocomplete="username">
+          </div>
+          <div class="field">
+            <label class="field__label" for="login-password">Password</label>
+            <input class="input" id="login-password" name="password" type="password" autocomplete="current-password">
+          </div>
+          <p class="form-error" id="login-error" role="alert"></p>
+          <button class="btn btn--primary btn--block" id="login-btn" type="submit">Sign in</button>
+          <div class="demo">
+            <p class="demo__title">Sample account</p>
+            <p>Victoria Lim<br>username: <code>librarian</code> <br> password: <code>lib123</code></p>
+          </div>
+        </form>
+        <p class="login__reset">Sample data only · <button class="link-button" id="reset-data" type="button">Reset sample data</button></p>
+      </section>
+    </main>
+  </div>
+
+  <!--sa portal ng library to-->
+  <div class="shell" id="screen-app" hidden>
+    <nav class="sidenav" aria-label="Librarian menu">
+      <div>
+        <p class="sidenav__label">Menu</p>
+        <ul class="sidenav__list">
+          <li><a class="sidenav__link" href="#dashboard" data-nav="dashboard"><span data-icon="chart"></span>Dashboard</a></li>
+          <li><a class="sidenav__link" href="#books" data-nav="books"><span data-icon="books"></span>Manage Books</a></li>
+          <li><a class="sidenav__link" href="#requests" data-nav="requests"><span data-icon="inbox"></span>Borrow Requests<span class="nav-count" id="nav-count-requests" hidden></span></a></li>
+          <li><a class="sidenav__link" href="#records" data-nav="records"><span data-icon="list"></span>Borrow Records</a></li>
+        </ul>
+      </div>
+      <div class="sidenav__help">
+        <p class="sidenav__help-title">Library rules</p>
+        <p class="muted">Students may have up to 3 books (pending or borrowed) for up to 14 days each.</p>
+      </div>
+    </nav>
+
+    <main class="main" id="main" tabindex="-1">
+
+      <!--sa dashboard to ng librarian-->
+      <section class="view" data-view="dashboard" data-title="Dashboard" aria-labelledby="dash-title" hidden>
+        <header class="page-head">
+          <div>
+            <p class="page-head__eyebrow">Overview</p>
+            <h1 id="dash-title" tabindex="-1">Dashboard</h1>
+            <p class="page-head__desc" id="dash-welcome"></p>
+          </div>
+          <p class="page-head__side"><span data-icon="calendar" data-size="16"></span><span id="dash-date"></span></p>
+        </header>
+
+        <div class="stats" id="dash-stats" aria-label="Summary"></div>
+
+        <div class="grid-2 section">
+          <section class="card" aria-labelledby="chart-title">
+            <div class="card__head">
+              <div>
+                <h2 id="chart-title">Borrowed books by college</h2>
+                <p class="card__desc" id="chart-subtitle"></p>
+              </div>
+              <div class="segmented" id="period-filter" role="group" aria-label="Time period">
+                <button class="segmented__btn" type="button" data-value="today" aria-pressed="false">Per day</button>
+                <button class="segmented__btn" type="button" data-value="week" aria-pressed="false">Per week</button>
+                <button class="segmented__btn" type="button" data-value="month" aria-pressed="true">Per month</button>
+              </div>
+            </div>
+            <p class="chart-summary" id="chart-summary" aria-live="polite"></p>
+            <div class="bars" id="college-chart"></div>
+          </section>
+
+          <section class="card card--flush" aria-labelledby="attention-title">
+            <div class="card__head">
+              <div>
+                <h2 id="attention-title">Needs attention</h2>
+                <p class="card__desc">Newest requests and overdue books</p>
+              </div>
+              <a class="btn btn--ghost btn--sm" href="#requests">Open requests</a>
+            </div>
+            <ul id="attention-list"></ul>
+          </section>
+        </div>
+
+        <section class="card card--flush section" aria-labelledby="breakdown-title">
+          <div class="card__head">
+            <div>
+              <h2 id="breakdown-title">College breakdown</h2>
+              <p class="card__desc">Number of approved borrows per college</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">College</th>
+                  <th scope="col">Today</th>
+                  <th scope="col">Last 7 days</th>
+                  <th scope="col">Last 30 days</th>
+                </tr>
+              </thead>
+              <tbody id="breakdown-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!--sa manage books to-->
+      <section class="view" data-view="books" data-title="Manage Books" aria-labelledby="books-title" hidden>
+        <header class="page-head">
+          <div>
+            <p class="page-head__eyebrow">Collection</p>
+            <h1 id="books-title" tabindex="-1">Manage Books</h1>
+            <p class="page-head__desc" id="books-count"></p>
+          </div>
+          <button class="btn btn--primary" id="btn-add-book" type="button"><span data-icon="plus"></span>Add book</button>
+        </header>
+
+        <div class="toolbar">
+          <label class="search">
+            <span class="search__icon" data-icon="search"></span>
+            <span class="sr-only">Search books</span>
+            <input class="search__input" id="books-search" type="search" placeholder="Search Book ID, title, author or publisher">
+          </label>
+          <div class="segmented" id="books-filter" role="group" aria-label="Show books">
+            <button class="segmented__btn" type="button" data-value="all" aria-pressed="true">All</button>
+            <button class="segmented__btn" type="button" data-value="Available" aria-pressed="false">Available</button>
+            <button class="segmented__btn" type="button" data-value="Borrowed" aria-pressed="false">Borrowed</button>
+          </div>
+        </div>
+
+        <section class="card card--flush" aria-label="Books">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Title</th>
+                  <th scope="col">Author</th>
+                  <th scope="col">Publisher</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="cell-actions"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="books-body"></tbody>
+            </table>
+          </div>
+          <div class="card__foot">
+            <p id="books-selection" aria-live="polite"></p>
+            <button class="btn btn--ghost btn--sm" id="books-clear" type="button">Clear</button>
+          </div>
+        </section>
+      </section>
+
+      <!--sa borrow reqs to-->
+      <section class="view" data-view="requests" data-title="Borrow Requests" aria-labelledby="requests-title" hidden>
+        <header class="page-head">
+          <div>
+            <p class="page-head__eyebrow">Circulation</p>
+            <h1 id="requests-title" tabindex="-1">Borrow Requests</h1>
+            <p class="page-head__desc">Select a request to approve or decline it. When a student returns a book, select it under Borrowed and mark it as returned.</p>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <label class="search">
+            <span class="search__icon" data-icon="search"></span>
+            <span class="sr-only">Search requests and borrowed books</span>
+            <input class="search__input" id="requests-search" type="search" placeholder="Search title, author, student name or Student ID">
+          </label>
+        </div>
+
+        <div class="board" id="request-board">
+          <section class="card card--flush panel panel--requests" aria-labelledby="requests-box-title">
+            <div class="panel__head">
+              <h2 class="panel__title" id="requests-box-title">REQUESTS</h2>
+              <span class="panel__count" id="requests-count">0</span>
+            </div>
+            <div class="panel__body">
+              <table class="table table--panel">
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Borrower</th>
+                    <th scope="col">Due date</th>
+                    <th scope="col">Date borrowed</th>
+                  </tr>
+                </thead>
+                <tbody id="requests-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <div class="board__actions">
+            <button class="btn btn--success action-btn" id="btn-approve" type="button" disabled>
+              <span class="action-btn__icon" data-icon="arrowRight" data-size="24"></span>Approve
+            </button>
+            <button class="btn btn--danger action-btn" id="btn-decline" type="button" disabled>
+              <span data-icon="x" data-size="24"></span>Decline
+            </button>
+          </div>
+
+          <section class="card card--flush panel panel--borrowed" aria-labelledby="borrowed-box-title">
+            <div class="panel__head">
+              <h2 class="panel__title" id="borrowed-box-title">BORROWED</h2>
+              <span class="panel__count" id="borrowed-count">0</span>
+            </div>
+            <div class="panel__body">
+              <table class="table table--panel">
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Borrower</th>
+                    <th scope="col">Due date</th>
+                    <th scope="col">Date borrowed</th>
+                  </tr>
+                </thead>
+                <tbody id="borrowed-body"></tbody>
+              </table>
+            </div>
+            <div class="card__foot">
+              <span>Book returned at the counter?</span>
+              <button class="btn btn--ghost btn--sm" id="btn-return" type="button" disabled><span data-icon="undo" data-size="16"></span>Mark as returned</button>
+            </div>
+          </section>
+        </div>
+        <p class="notice board__hint" id="requests-hint" aria-live="polite"></p>
+      </section>
+
+      <!--sa borrow records to-->
+      <section class="view" data-view="records" data-title="Borrow Records" aria-labelledby="records-title" hidden>
+        <header class="page-head">
+          <div>
+            <p class="page-head__eyebrow">Circulation</p>
+            <h1 id="records-title" tabindex="-1">Borrow Records</h1>
+            <p class="page-head__desc">Complete history of every request, newest first.</p>
+          </div>
+          <p class="page-head__side" id="records-count" aria-live="polite"></p>
+        </header>
+
+        <div class="filters">
+          <div class="segmented" id="records-filter" role="group" aria-label="Status">
+            <button class="segmented__btn" type="button" data-value="all" aria-pressed="true">All</button>
+            <button class="segmented__btn" type="button" data-value="Borrowed" aria-pressed="false">Borrowed</button>
+            <button class="segmented__btn" type="button" data-value="Returned" aria-pressed="false">Returned</button>
+            <button class="segmented__btn" type="button" data-value="Overdue" aria-pressed="false">Overdue</button>
+          </div>
+          <label class="sr-only" for="records-college">College</label>
+          <select class="input filter-select" id="records-college"></select>
+          <label class="sr-only" for="records-course">Course</label>
+          <select class="input filter-select" id="records-course"></select>
+          <button class="btn btn--ghost" id="records-clear" type="button">Clear filters</button>
+        </div>
+        <div class="toolbar">
+          <label class="search">
+            <span class="search__icon" data-icon="search"></span>
+            <span class="sr-only">Search records</span>
+            <input class="search__input" id="records-search" type="search" placeholder="Search student name, Student ID, record or Book ID, title or author">
+          </label>
+        </div>
+
+        <section class="card card--flush" aria-label="Borrow records">
+          <div class="table-wrap">
+            <table class="table table--wide">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Student</th>
+                  <th scope="col">College / Program</th>
+                  <th scope="col">Book</th>
+                  <th scope="col">Requested</th>
+                  <th scope="col">Borrow date</th>
+                  <th scope="col">Due date</th>
+                  <th scope="col">Approved</th>
+                  <th scope="col">Returned</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Remarks</th>
+                </tr>
+              </thead>
+              <tbody id="records-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
